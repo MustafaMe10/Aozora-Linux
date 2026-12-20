@@ -22,8 +22,7 @@ radio:checked {
 }
 
 progressbar progress,
-scale highlight,
- undershoot {
+scale highlight {
   background-color: @bocchi_accent;
 }
 

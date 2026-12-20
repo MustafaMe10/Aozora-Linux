@@ -40,6 +40,11 @@ gtk2-engines-murrine
 lxappearance
 xfce4-terminal
 
+# Boot splash and graphical settings
+plymouth
+plymouth-themes
+zenity
+
 # Everyday applications
 firefox-esr
 mousepad

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="864" viewBox="0 0 1536 864">
+<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29051f"/><stop offset=".55" stop-color="#3b002d"/><stop offset="1" stop-color="#180018"/></linearGradient><radialGradient id="pink"><stop stop-color="#ffd0e2"/><stop offset=".55" stop-color="#ff8fba"/><stop offset="1" stop-color="#f45a9a"/></radialGradient><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1536" height="864" fill="#191919"/><path d="M0 80 L1536 485 L1536 864 L0 455Z" fill="url(#panel)"/>
+<g transform="translate(780 430)" filter="url(#glow)">
+<path d="M0 0 C-68 -5 -115 38 -115 100 C-115 165 -59 214 12 214 C128 214 205 128 205 12 C205 -142 92 -236 -54 -226 C-225 -214 -302 -78 -282 86 C-263 259 -135 354 17 350" fill="none" stroke="#ff78ad" stroke-width="38" stroke-linecap="round"/>
+<path d="M-99 -36 L-139 -91 L-74 -72 Q-5 -105 66 -70 L133 -96 L108 -28 Q145 25 123 92 Q104 164 22 173 L-58 163 Q-126 130 -126 56Z" fill="url(#pink)" stroke="#f46b9e" stroke-width="7"/>
+<path d="M-124 -60 L-141 -83 L-100 -70Z M91 -71 L126 -89 L109 -48Z" fill="#ff5d9e"/>
+<ellipse cx="-50" cy="18" rx="24" ry="28" fill="#fff7fb" stroke="#9d174d" stroke-width="10"/><ellipse cx="54" cy="18" rx="24" ry="28" fill="#fff7fb" stroke="#9d174d" stroke-width="10"/>
+<path d="M-14 48 Q0 65 13 48 Q21 40 27 49" fill="none" stroke="#9d174d" stroke-width="10" stroke-linecap="round"/>
+</g></svg>

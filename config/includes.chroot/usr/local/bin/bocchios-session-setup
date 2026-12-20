@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+MARKER="$HOME/.cache/bocchios/first-login-done"
+[ -e "$MARKER" ] && exit 0
+mkdir -p "$HOME/.cache/bocchios"
+sleep 2
+if command -v xfconf-query >/dev/null 2>&1; then
+  xfconf-query -c xsettings -p /Net/ThemeName --create -t string -s "Arc-Dark" || true
+  xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "Papirus-Dark" || true
+  xfconf-query -c xsettings -p /Gtk/FontName --create -t string -s "Inter 9" || true
+  xfconf-query -c xfwm4 -p /general/theme --create -t string -s "Arc-Dark" || true
+  xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "/usr/share/backgrounds/bocchios/bocchios-aurora.svg" || true
+  xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/image-style --create -t int -s 5 || true
+fi
+touch "$MARKER"

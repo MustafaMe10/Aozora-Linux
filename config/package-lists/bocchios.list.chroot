@@ -13,14 +13,16 @@ less
 htop
 fastfetch
 
-# Lightweight XFCE desktop
+# Lean XFCE desktop and selected plugins (no xfce4-goodies meta bundle)
 xorg
 xfce4
-xfce4-goodies
 xfce4-whiskermenu-plugin
 xfce4-pulseaudio-plugin
 xfce4-notifyd
 xfce4-power-manager
+xfce4-screenshooter
+xfce4-appfinder
+thunar-archive-plugin
 lightdm
 lightdm-gtk-greeter
 dbus-x11
@@ -43,7 +45,7 @@ gtk2-engines-murrine
 lxappearance
 xfce4-terminal
 
-# Fast visual polish
+# Lightweight effects, dock and boot splash
 picom
 plank
 plymouth

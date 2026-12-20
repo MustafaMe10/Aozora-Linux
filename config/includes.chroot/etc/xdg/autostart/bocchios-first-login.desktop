@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=bocchiOS First Login Setup
+Comment=Apply the bocchiOS desktop defaults once
+Exec=/usr/local/bin/bocchios-session-setup
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

@@ -1,6 +1,12 @@
-/* bocchiOS: subtle rose accent over the selected dark GTK theme. */
-@define-color bocchi_accent #e88ba8;
-@define-color bocchi_accent_soft #f2b5c7;
+/* bocchiOS visual identity: dark surfaces with a restrained rose accent. */
+@define-color bocchi_accent #f078a5;
+@define-color bocchi_accent_soft #ffb3cf;
+@define-color bocchi_surface #211b27;
+@define-color bocchi_surface_alt #2b2332;
+
+window, dialog, popover, menu {
+  border-radius: 12px;
+}
 
 *:selected,
 *:selected:focus {
@@ -16,6 +22,15 @@ radio:checked {
 }
 
 progressbar progress,
-scale highlight {
+scale highlight,
+ undershoot {
   background-color: @bocchi_accent;
+}
+
+button {
+  border-radius: 9px;
+}
+
+entry, spinbutton, combobox, .view {
+  border-radius: 8px;
 }

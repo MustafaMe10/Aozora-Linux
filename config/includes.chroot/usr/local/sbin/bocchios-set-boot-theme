@@ -1,13 +1,12 @@
 #!/bin/sh
 set -eu
 case "${1:-}" in
- bocchios) file=/usr/share/plymouth/themes/bocchios/bocchios.plymouth; name=bocchios ;;
- default) file=/usr/share/plymouth/themes/spinner/spinner.plymouth; name=spinner ;;
- *) echo "Usage: bocchios-set-boot-theme {default|bocchios}" >&2; exit 2 ;;
+  bocchios) theme=bocchios ;;
+  default) theme=spinner ;;
+  *) echo "Usage: bocchios-set-boot-theme {default|bocchios}" >&2; exit 2 ;;
 esac
-[ -f "$file" ] || { echo "Theme file missing: $file" >&2; exit 1; }
-update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "$file" 100
-update-alternatives --set default.plymouth "$file"
-install -d /etc/plymouth
-printf '[Daemon]\nTheme=%s\n' "$name" > /etc/plymouth/plymouthd.conf
-update-initramfs -u -k all
+command -v plymouth-set-default-theme >/dev/null 2>&1 || {
+  echo "Plymouth theme selector is not installed." >&2
+  exit 1
+}
+plymouth-set-default-theme -R "$theme"

@@ -1,0 +1,21 @@
+/* bocchiOS: subtle rose accent over the selected dark GTK theme. */
+@define-color bocchi_accent #e88ba8;
+@define-color bocchi_accent_soft #f2b5c7;
+
+*:selected,
+*:selected:focus {
+  background-color: @bocchi_accent;
+  color: #211923;
+}
+
+switch:checked,
+check:checked,
+radio:checked {
+  background-color: @bocchi_accent;
+  border-color: @bocchi_accent;
+}
+
+progressbar progress,
+scale highlight {
+  background-color: @bocchi_accent;
+}

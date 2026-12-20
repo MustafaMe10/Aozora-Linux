@@ -9,6 +9,10 @@ on:
       - ".github/workflows/build-iso.yml"
       - "README.md"
 
+concurrency:
+  group: bocchios-iso-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

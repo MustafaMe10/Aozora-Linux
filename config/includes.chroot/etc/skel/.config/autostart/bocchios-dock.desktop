@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=bocchiOS Dock
-Comment=Lightweight application dock
+Comment=Lightweight bottom application dock
 Exec=plank
 OnlyShowIn=XFCE;
 X-GNOME-Autostart-enabled=true

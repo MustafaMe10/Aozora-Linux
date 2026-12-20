@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=bocchiOS Control Center
+Comment=Personalize your bocchiOS desktop
+Exec=bocchios-control-center
+Icon=/usr/share/pixmaps/bocchios-logo.png
+Categories=Settings;System;
+Terminal=false

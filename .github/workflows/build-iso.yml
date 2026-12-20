@@ -15,14 +15,16 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    container:
+      image: node:24-trixie
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
       - name: Install Debian Live build tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso debian-archive-keyring
+          apt-get update
+          apt-get install -y --no-install-recommends live-build debootstrap squashfs-tools xorriso debian-archive-keyring ca-certificates
 
       - name: Configure live system
         run: |
@@ -43,7 +45,7 @@ jobs:
             --iso-volume "BOCCHIOS"
 
       - name: Build ISO
-        run: sudo lb build
+        run: lb build
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4

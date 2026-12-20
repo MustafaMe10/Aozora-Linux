@@ -21,7 +21,8 @@ xfce4-whiskermenu-plugin
 lightdm
 lightdm-gtk-greeter
 dbus-x11
-policykit-1
+pkexec
+polkitd
 udisks2
 gvfs
 thunar-volman

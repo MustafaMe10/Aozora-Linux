@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=bocchiOS
+Description=bocchiOS pink cat spiral boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/bocchios
+ScriptFile=/usr/share/plymouth/themes/bocchios/bocchios.script

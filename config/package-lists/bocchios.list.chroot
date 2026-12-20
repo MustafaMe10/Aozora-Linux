@@ -17,6 +17,7 @@ fastfetch
 xorg
 xfce4
 xfce4-goodies
+xfce4-whiskermenu-plugin
 lightdm
 lightdm-gtk-greeter
 dbus-x11
@@ -29,6 +30,7 @@ network-manager-gnome
 
 # Visual identity and modest effects
 picom
+plank
 papirus-icon-theme
 fonts-dejavu
 fonts-noto-core

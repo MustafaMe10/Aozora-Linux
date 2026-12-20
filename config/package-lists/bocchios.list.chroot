@@ -1,4 +1,4 @@
-# Base and live session
+# Debian Live foundation
 live-boot
 live-config
 live-config-systemd
@@ -13,11 +13,14 @@ less
 htop
 fastfetch
 
-# X11 and lightweight desktop
+# Lightweight XFCE desktop
 xorg
 xfce4
 xfce4-goodies
 xfce4-whiskermenu-plugin
+xfce4-pulseaudio-plugin
+xfce4-notifyd
+xfce4-power-manager
 lightdm
 lightdm-gtk-greeter
 dbus-x11
@@ -29,7 +32,7 @@ thunar-volman
 network-manager
 network-manager-gnome
 
-# bocchiOS visual identity
+# bocchiOS identity
 arc-theme
 papirus-icon-theme
 fonts-dejavu
@@ -40,16 +43,15 @@ gtk2-engines-murrine
 lxappearance
 xfce4-terminal
 
-# Lightweight desktop effects and dock
+# Fast visual polish
 picom
 plank
-
-# Boot splash and graphical settings
 plymouth
 plymouth-themes
+initramfs-tools
 zenity
 
-# Everyday applications
+# Everyday apps
 firefox-esr
 mousepad
 ristretto
@@ -61,7 +63,7 @@ pipewire
 pipewire-pulse
 wireplumber
 
-# Firmware and hardware support
+# Firmware
 firmware-linux
 firmware-misc-nonfree
 firmware-iwlwifi

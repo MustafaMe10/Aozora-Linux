@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+# Select the branded theme while the image is being assembled, then embed it
+# into the initramfs so it is available before the real root filesystem mounts.
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+  plymouth-set-default-theme bocchios --rebuild-initrd
+else
+  echo "bocchiOS: plymouth-set-default-theme is missing; cannot enable boot splash." >&2
+  exit 1
+fi

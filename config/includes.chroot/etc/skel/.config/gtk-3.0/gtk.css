@@ -1,81 +1,20 @@
-/* bocchiOS — dark plum surfaces, rose controls, restrained highlights. */
-@define-color theme_bg_color #17151f;
-@define-color theme_fg_color #f4edf5;
-@define-color theme_base_color #211d2b;
-@define-color theme_text_color #f4edf5;
-@define-color theme_selected_bg_color #e88caf;
-@define-color theme_selected_fg_color #211923;
-@define-color theme_unfocused_bg_color #211d2b;
-@define-color theme_unfocused_fg_color #c9bfce;
-@define-color bocchi_accent #e88caf;
-@define-color bocchi_accent_hover #f5a9c7;
-@define-color bocchi_surface #211d2b;
-@define-color bocchi_surface_raised #2b2537;
-@define-color bocchi_border #40364d;
-
-* {
-  -GtkWidget-focus-line-width: 1;
-  -GtkWidget-focus-line-pattern: "";
-  outline-color: alpha(@bocchi_accent, 0.45);
-  -gtk-secondary-caret-color: @bocchi_accent;
-}
-
-window, dialog, popover, menu {
-  background-color: @theme_bg_color;
-  color: @theme_fg_color;
-}
-
-headerbar {
-  background-image: linear-gradient(to bottom, #30283b, #241f2d);
-  color: #fff5fa;
-  border-bottom: 1px solid #49384d;
-  min-height: 34px;
-}
-
-button {
-  color: #f7eff6;
-  background-image: linear-gradient(to bottom, #393044, #2c2637);
-  border: 1px solid #51445c;
-  border-radius: 8px;
-  padding: 5px 11px;
-  box-shadow: none;
-}
-button:hover {
-  background-image: linear-gradient(to bottom, #49364d, #382b42);
-  border-color: @bocchi_accent;
-}
-button:active, button:checked {
-  background-image: none;
-  background-color: #69415e;
-  color: #fff7fb;
-}
-button:disabled { color: #817889; }
-
-entry, spinbutton, combobox, .view, treeview.view {
-  background-color: #211d2b;
-  color: #f4edf5;
-  border: 1px solid #494052;
-  border-radius: 7px;
-  caret-color: @bocchi_accent;
-}
-entry:focus, spinbutton:focus, combobox:focus {
-  border-color: @bocchi_accent;
-}
-
-*:selected, *:selected:focus {
-  background-color: @bocchi_accent;
-  color: #211923;
-}
-switch:checked, check:checked, radio:checked {
-  background-color: @bocchi_accent;
-  border-color: @bocchi_accent;
-}
-progressbar progress, scale highlight, scrollbar slider {
-  background-color: @bocchi_accent;
-}
-tooltip {
-  background-color: #100e17;
-  color: #fff4f8;
-  border: 1px solid #59445d;
-  border-radius: 7px;
-}
+/* bocchiOS Aurora: dark plum, rose and periwinkle. */
+@define-color theme_bg_color #171522;
+@define-color theme_fg_color #f7f1fa;
+@define-color theme_base_color #211d30;
+@define-color theme_text_color #f7f1fa;
+@define-color theme_selected_bg_color #e889b2;
+@define-color theme_selected_fg_color #201824;
+@define-color bocchi_pink #e889b2;
+* { -GtkWidget-focus-line-width:1; outline-color:alpha(@bocchi_pink,0.55); }
+window,dialog,popover,menu { background-color:#171522; color:#f7f1fa; }
+headerbar { background-image:linear-gradient(to bottom,#302943,#211d30); color:#fff7fc; border-bottom:1px solid #514363; min-height:36px; }
+button { color:#f7f1fa; background-image:linear-gradient(to bottom,#3b324d,#2b263b); border:1px solid #514763; border-radius:9px; padding:5px 12px; box-shadow:none; }
+button:hover { background-image:linear-gradient(to bottom,#55405d,#3a304c); border-color:#e889b2; }
+button:active,button:checked { background-image:none; background-color:#784866; color:#fff8fc; }
+entry,spinbutton,combobox,.view,treeview.view { background-color:#211d30; color:#f7f1fa; border:1px solid #49405e; border-radius:8px; }
+entry:focus,spinbutton:focus,combobox:focus { border-color:#e889b2; }
+*:selected,*:selected:focus { background-color:#e889b2; color:#201824; }
+switch:checked,check:checked,radio:checked { background-color:#e889b2; border-color:#e889b2; }
+progressbar progress,scale highlight,scrollbar slider { background-color:#e889b2; }
+tooltip { background-color:#100e18; color:#fff7fc; border:1px solid #5a496b; border-radius:8px; }

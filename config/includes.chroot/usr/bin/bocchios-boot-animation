@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+choice="$(zenity --list --radiolist --title="bocchiOS Boot Animation" --text="Choose the animation shown while bocchiOS starts. Changes rebuild the initramfs." --column="Select" --column="Boot animation" TRUE "Default Debian spinner" FALSE "bocchiOS cat spiral" --width=460 --height=260)" || exit 0
+case "$choice" in
+  "Default Debian spinner") theme=default ;;
+  "bocchiOS cat spiral") theme=bocchios ;;
+  *) exit 0 ;;
+esac
+if pkexec /usr/local/sbin/bocchios-set-boot-theme "$theme"; then
+  zenity --info --title="bocchiOS" --text="Boot animation updated. Restart to see the change."
+else
+  zenity --error --title="bocchiOS" --text="Could not update the boot animation. Check that Plymouth is installed."
+  exit 1
+fi

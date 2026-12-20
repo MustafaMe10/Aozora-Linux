@@ -2,11 +2,9 @@
 Theme=Gtk+
 IconSize=44
 ZoomEnabled=false
-ZoomPercent=120
 IconShadowSize=0
+LaunchBounce=false
 UrgentBounceHeight=1
-LaunchBounce=true
-ClickTime=300
 UrgentBounceTime=600
 BounceTime=600
 AutoPinning=true

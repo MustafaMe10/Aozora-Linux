@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+choice="$(zenity --list --radiolist --title="bocchiOS Wallpapers" --text="Choose your desktop atmosphere" --column=" " --column="Wallpaper" TRUE "Aurora" FALSE "Rosewave" FALSE "Blue hour" --width=430 --height=290)" || exit 0
+case "$choice" in
+ Aurora) file=/usr/share/backgrounds/bocchios/bocchios-aurora.svg ;;
+ Rosewave) file=/usr/share/backgrounds/bocchios/bocchios-rosewave.svg ;;
+ "Blue hour") file=/usr/share/backgrounds/bocchios/bocchios-bluehour.svg ;;
+ *) exit 0 ;;
+esac
+xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "$file"
+zenity --info --title="bocchiOS" --text="Wallpaper updated."

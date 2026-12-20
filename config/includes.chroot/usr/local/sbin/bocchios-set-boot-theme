@@ -9,4 +9,7 @@ command -v plymouth-set-default-theme >/dev/null 2>&1 || {
   echo "Plymouth theme selector is not installed." >&2
   exit 1
 }
-plymouth-set-default-theme "$theme" --rebuild-initrd
+plymouth-set-default-theme "$theme"
+if command -v update-initramfs >/dev/null 2>&1; then
+  update-initramfs -u -k all
+fi

@@ -1,11 +1,25 @@
 #!/bin/sh
 set -eu
 
-# Select the branded theme while the image is being assembled, then embed it
-# into the initramfs so it is available before the real root filesystem mounts.
+# Debian's initramfs-tools reads the configured Plymouth theme when the
+# live image initramfs is generated. Avoid Fedora-only --rebuild-initrd flags.
 if command -v plymouth-set-default-theme >/dev/null 2>&1; then
-  plymouth-set-default-theme bocchios --rebuild-initrd
+  plymouth-set-default-theme bocchios
+fi
+
+if [ -f /etc/plymouth/plymouthd.conf ]; then
+  if grep -q '^Theme=' /etc/plymouth/plymouthd.conf; then
+    sed -i 's/^Theme=.*/Theme=bocchios/' /etc/plymouth/plymouthd.conf
+  else
+    printf '\n[Daemon]\nTheme=bocchios\n' >> /etc/plymouth/plymouthd.conf
+  fi
 else
-  echo "bocchiOS: plymouth-set-default-theme is missing; cannot enable boot splash." >&2
-  exit 1
+  install -d /etc/plymouth
+  printf '[Daemon]\nTheme=bocchios\n' > /etc/plymouth/plymouthd.conf
+fi
+
+# Rebuild any initramfs already present; live-build will generate its own
+# boot initramfs later in the binary stage.
+if command -v update-initramfs >/dev/null 2>&1; then
+  update-initramfs -u -k all || true
 fi

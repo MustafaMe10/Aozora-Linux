@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+zenity --info \
+  --title="Welcome to bocchiOS" \
+  --window-icon="/usr/share/pixmaps/bocchios-logo.png" \
+  --width=520 \
+  --text="<span size='xx-large' weight='bold' foreground='#e88caf'>Welcome to bocchiOS</span>\n\nA lightweight Debian desktop with a little personality.\n\n<b>Quick tips</b>\n• Applications: use the top-left menu.\n• Dock: pin your favourite apps to the bottom dock.\n• Appearance: open Settings → Appearance.\n• Boot animation: open Settings → Boot Animation.\n\nBuilt to stay comfortable on older hardware." \
+  --no-wrap

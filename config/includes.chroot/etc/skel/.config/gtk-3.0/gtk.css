@@ -1,35 +1,81 @@
-/* bocchiOS visual identity: dark surfaces with a restrained rose accent. */
-@define-color bocchi_accent #f078a5;
-@define-color bocchi_accent_soft #ffb3cf;
-@define-color bocchi_surface #211b27;
-@define-color bocchi_surface_alt #2b2332;
+/* bocchiOS — dark plum surfaces, rose controls, restrained highlights. */
+@define-color theme_bg_color #17151f;
+@define-color theme_fg_color #f4edf5;
+@define-color theme_base_color #211d2b;
+@define-color theme_text_color #f4edf5;
+@define-color theme_selected_bg_color #e88caf;
+@define-color theme_selected_fg_color #211923;
+@define-color theme_unfocused_bg_color #211d2b;
+@define-color theme_unfocused_fg_color #c9bfce;
+@define-color bocchi_accent #e88caf;
+@define-color bocchi_accent_hover #f5a9c7;
+@define-color bocchi_surface #211d2b;
+@define-color bocchi_surface_raised #2b2537;
+@define-color bocchi_border #40364d;
+
+* {
+  -GtkWidget-focus-line-width: 1;
+  -GtkWidget-focus-line-pattern: "";
+  outline-color: alpha(@bocchi_accent, 0.45);
+  -gtk-secondary-caret-color: @bocchi_accent;
+}
 
 window, dialog, popover, menu {
-  border-radius: 12px;
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
 }
 
-*:selected,
-*:selected:focus {
-  background-color: @bocchi_accent;
-  color: #211923;
-}
-
-switch:checked,
-check:checked,
-radio:checked {
-  background-color: @bocchi_accent;
-  border-color: @bocchi_accent;
-}
-
-progressbar progress,
-scale highlight {
-  background-color: @bocchi_accent;
+headerbar {
+  background-image: linear-gradient(to bottom, #30283b, #241f2d);
+  color: #fff5fa;
+  border-bottom: 1px solid #49384d;
+  min-height: 34px;
 }
 
 button {
-  border-radius: 9px;
+  color: #f7eff6;
+  background-image: linear-gradient(to bottom, #393044, #2c2637);
+  border: 1px solid #51445c;
+  border-radius: 8px;
+  padding: 5px 11px;
+  box-shadow: none;
+}
+button:hover {
+  background-image: linear-gradient(to bottom, #49364d, #382b42);
+  border-color: @bocchi_accent;
+}
+button:active, button:checked {
+  background-image: none;
+  background-color: #69415e;
+  color: #fff7fb;
+}
+button:disabled { color: #817889; }
+
+entry, spinbutton, combobox, .view, treeview.view {
+  background-color: #211d2b;
+  color: #f4edf5;
+  border: 1px solid #494052;
+  border-radius: 7px;
+  caret-color: @bocchi_accent;
+}
+entry:focus, spinbutton:focus, combobox:focus {
+  border-color: @bocchi_accent;
 }
 
-entry, spinbutton, combobox, .view {
-  border-radius: 8px;
+*:selected, *:selected:focus {
+  background-color: @bocchi_accent;
+  color: #211923;
+}
+switch:checked, check:checked, radio:checked {
+  background-color: @bocchi_accent;
+  border-color: @bocchi_accent;
+}
+progressbar progress, scale highlight, scrollbar slider {
+  background-color: @bocchi_accent;
+}
+tooltip {
+  background-color: #100e17;
+  color: #fff4f8;
+  border: 1px solid #59445d;
+  border-radius: 7px;
 }

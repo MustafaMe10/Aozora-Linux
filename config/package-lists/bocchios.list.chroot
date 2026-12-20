@@ -29,9 +29,8 @@ thunar-volman
 network-manager
 network-manager-gnome
 
-# Visual identity and lightweight effects
-picom
-plank
+# bocchiOS visual identity
+arc-theme
 papirus-icon-theme
 fonts-dejavu
 fonts-noto-core
@@ -40,6 +39,10 @@ fonts-jetbrains-mono
 gtk2-engines-murrine
 lxappearance
 xfce4-terminal
+
+# Lightweight desktop effects and dock
+picom
+plank
 
 # Boot splash and graphical settings
 plymouth

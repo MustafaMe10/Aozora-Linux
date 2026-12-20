@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Welcome to bocchiOS
+Comment=First steps with your new desktop
+Exec=bocchios-welcome
+Icon=/usr/share/pixmaps/bocchios-logo.png
+Categories=System;
+Terminal=false

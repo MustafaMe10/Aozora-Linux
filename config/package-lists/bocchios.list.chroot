@@ -1,0 +1,55 @@
+# Base and live session
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+sudo
+bash-completion
+ca-certificates
+curl
+wget
+nano
+less
+htop
+fastfetch
+
+# X11 and lightweight desktop
+xorg
+xfce4
+xfce4-goodies
+lightdm
+lightdm-gtk-greeter
+dbus-x11
+policykit-1
+udisks2
+gvfs
+thunar-volman
+network-manager
+network-manager-gnome
+
+# Visual identity and modest effects
+picom
+papirus-icon-theme
+fonts-dejavu
+fonts-noto-core
+gtk2-engines-murrine
+lxappearance
+xfce4-terminal
+
+# Everyday applications
+firefox-esr
+mousepad
+ristretto
+parole
+file-roller
+pavucontrol
+blueman
+pipewire
+pipewire-pulse
+wireplumber
+
+# Firmware and hardware support
+firmware-linux
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek

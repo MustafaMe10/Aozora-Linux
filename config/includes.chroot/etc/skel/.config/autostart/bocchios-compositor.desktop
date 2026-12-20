@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=bocchiOS Window Effects
+Comment=Subtle fades and shadows tuned for older Intel graphics
+Exec=picom --config %h/.config/picom/picom.conf
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

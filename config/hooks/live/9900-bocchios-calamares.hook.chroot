@@ -1,45 +1,63 @@
 #!/bin/sh
 set -eu
 
-# Calamares' Debian settings provide a known-good live-system installation
-# flow. Clone its branding directory and switch the installer to bocchiOS.
+# Keep Debian's tested launcher command and only rebrand its desktop entry.
+# Debian package revisions have used different desktop-file names.
+source_entry=""
+for candidate in \
+  /usr/share/applications/calamares-install-debian.desktop \
+  /usr/share/applications/install-debian.desktop; do
+  if [ -r "$candidate" ]; then
+    source_entry="$candidate"
+    break
+  fi
+done
+
+if [ -n "$source_entry" ]; then
+  cp "$source_entry" /usr/share/applications/bocchios-installer.desktop
+  sed -i \
+    -e 's/^Name=.*/Name=Install bocchiOS/' \
+    -e 's/^GenericName=.*/GenericName=bocchiOS Installer/' \
+    -e 's/^Comment=.*/Comment=Install bocchiOS on this computer/' \
+    -e 's|^Icon=.*|Icon=/usr/share/pixmaps/bocchios-logo.png|' \
+    /usr/share/applications/bocchios-installer.desktop
+else
+  # Fallback to Calamares' standard config if the Debian wrapper is absent.
+  cat > /usr/share/applications/bocchios-installer.desktop <<'DESKTOP'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Install bocchiOS
+Comment=Install bocchiOS on this computer
+Exec=pkexec calamares -c /etc/calamares/settings.conf
+Icon=/usr/share/pixmaps/bocchios-logo.png
+Categories=System;
+Terminal=false
+DESKTOP
+fi
+
+install -d -m 0755 /etc/skel/Desktop
+install -m 0755 /usr/share/applications/bocchios-installer.desktop "/etc/skel/Desktop/Install bocchiOS.desktop"
+
+# Preserve Debian's complete Calamares module configuration and branding,
+# changing only the branding directory name and logo when the expected files exist.
 if [ -d /etc/calamares/branding/debian ] && [ -f /etc/calamares/settings.conf ]; then
+  rm -rf /etc/calamares/branding/bocchios
   cp -a /etc/calamares/branding/debian /etc/calamares/branding/bocchios
-  sed -i 's/branding: debian/branding: bocchios/' /etc/calamares/settings.conf
+  if grep -q 'branding: debian' /etc/calamares/settings.conf; then
+    sed -i 's/branding: debian/branding: bocchios/' /etc/calamares/settings.conf
+  fi
   if [ -f /etc/calamares/branding/bocchios/branding.desc ]; then
-    sed -i \
-      -e 's/Debian/bocchiOS/g' \
-      -e 's/debian-logo.png/bocchios-logo.png/g' \
-      /etc/calamares/branding/bocchios/branding.desc
+    sed -i 's/Debian/bocchiOS/g' /etc/calamares/branding/bocchios/branding.desc
   fi
   if [ -r /usr/share/pixmaps/bocchios-logo.png ]; then
     install -m 0644 /usr/share/pixmaps/bocchios-logo.png /etc/calamares/branding/bocchios/bocchios-logo.png
+    if [ -f /etc/calamares/branding/bocchios/debian-logo.png ]; then
+      install -m 0644 /usr/share/pixmaps/bocchios-logo.png /etc/calamares/branding/bocchios/debian-logo.png
+    fi
   fi
 fi
 
-# Give the shipped Debian launcher a bocchiOS entry point and branding.
-cat > /usr/share/applications/bocchios-installer.desktop <<'DESKTOP'
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Install bocchiOS
-Comment=Install bocchiOS to this computer
-Exec=calamares-install-debian
-Icon=/usr/share/pixmaps/bocchios-logo.png
-Categories=System;
-Terminal=false
-DESKTOP
-
-install -d -m 0755 /etc/skel/Desktop
-cat > "/etc/skel/Desktop/Install bocchiOS.desktop" <<'DESKTOP'
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Install bocchiOS
-Comment=Install bocchiOS to this computer
-Exec=calamares-install-debian
-Icon=/usr/share/pixmaps/bocchios-logo.png
-Categories=System;
-Terminal=false
-DESKTOP
-chmod 0755 "/etc/skel/Desktop/Install bocchiOS.desktop"
+# Fail the image build rather than silently shipping a dead installer entry.
+test -x /usr/bin/calamares || { echo "Calamares executable missing" >&2; exit 1; }
+test -f /etc/calamares/settings.conf || { echo "Calamares settings missing" >&2; exit 1; }

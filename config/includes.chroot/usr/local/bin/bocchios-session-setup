@@ -1,26 +1,9 @@
 #!/bin/sh
 set -eu
 
-MARKER="$HOME/.cache/bocchios/first-login-done"
-[ -e "$MARKER" ] && exit 0
-mkdir -p "$HOME/.cache/bocchios"
-
-# Wait for the XFCE settings daemon; early autostart can otherwise race it.
-ready=0
-i=0
-while [ "$i" -lt 30 ]; do
-  if xfconf-query -c xsettings -p /Net/ThemeName >/dev/null 2>&1; then
-    ready=1
-    break
-  fi
-  i=$((i + 1))
-  sleep 1
-done
-
-if [ "$ready" -ne 1 ]; then
-  # Do not write the marker: try again on the next login.
-  exit 0
-fi
+# Apply defaults on every login. This is intentionally idempotent: XFCE's
+# per-user config may be created after /etc/skel is copied on live systems.
+sleep 3
 
 xfconf-query -c xsettings -p /Net/ThemeName --create -t string -s "Arc-Dark" || true
 xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "Papirus-Dark" || true
@@ -28,28 +11,38 @@ xfconf-query -c xsettings -p /Gtk/FontName --create -t string -s "Inter 9" || tr
 xfconf-query -c xsettings -p /Gtk/MonospaceFontName --create -t string -s "JetBrains Mono 9" || true
 xfconf-query -c xfwm4 -p /general/theme --create -t string -s "Arc-Dark" || true
 xfconf-query -c xfwm4 -p /general/title_alignment --create -t string -s "center" || true
-# Prefer XFWM's simple non-composited path on older Intel graphics.
-xfconf-query -c xfwm4 -p /general/use_compositing --create -t bool -s false || true
-
-# Keep one slim top panel; Plank is the only bottom dock.
-xfconf-query -c xfce4-panel -p /panels/panel-2 -r -R >/dev/null 2>&1 || true
-xfconf-query -c xfce4-panel -p /panels/panel-1/position --create -t string -s "p=11;x=0;y=0" || true
-xfconf-query -c xfce4-panel -p /panels/panel-1/size --create -t uint -s 34 || true
-xfconf-query -c xfce4-panel -p /panels/panel-1/length --create -t uint -s 100 || true
-xfce4-panel --restart >/dev/null 2>&1 || true
+# Enable only XFWM's simple XRender compositor: required for a transparent
+# Plank dock. No blur, shadows, or animations are enabled.
+xfconf-query -c xfwm4 -p /general/use_compositing --create -t bool -s true || true
+xfconf-query -c xfwm4 -p /general/show_frame_shadow --create -t bool -s false || true
+xfconf-query -c xfwm4 -p /general/show_popup_shadow --create -t bool -s false || true
 
 wallpaper=/usr/share/backgrounds/bocchios/bocchios-aurora.svg
-if [ -r "$wallpaper" ]; then
+if [ -r "$wallpaper" ] && command -v xfconf-query >/dev/null 2>&1; then
+  # Ensure a canonical property exists, then update every active monitor/workspace.
+  xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "$wallpaper" || true
   properties="$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)"
-  if [ -z "$properties" ]; then
-    xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "$wallpaper" || true
-  else
+  if [ -n "$properties" ]; then
     printf '%s\n' "$properties" | while IFS= read -r property; do
       [ -n "$property" ] || continue
-      xfconf-query -c xfce4-desktop -p "$property" --create -t string -s "$wallpaper" || true
+      xfconf-query -c xfce4-desktop -p "$property" --set "$wallpaper" || true
     done
   fi
   xfdesktop --reload >/dev/null 2>&1 || true
 fi
 
-touch "$MARKER"
+# Plank stores preferences in GSettings/dconf, not ~/.config/plank/dock1/settings.
+if command -v gsettings >/dev/null 2>&1; then
+  schema="net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/"
+  gsettings set "$schema" theme 'BocchiGlass' || true
+  gsettings set "$schema" position 'bottom' || true
+  gsettings set "$schema" alignment 'center' || true
+  gsettings set "$schema" icon-size 44 || true
+  gsettings set "$schema" zoom-enabled false || true
+  gsettings set "$schema" hide-mode 'intelligent' || true
+  gsettings set "$schema" show-dock-item true || true
+fi
+
+xfwm4 --replace >/dev/null 2>&1 &
+sleep 1
+xfdesktop --reload >/dev/null 2>&1 || true

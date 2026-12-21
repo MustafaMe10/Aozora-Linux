@@ -1,15 +1,48 @@
 #!/bin/sh
 set -eu
+
 MARKER="$HOME/.cache/bocchios/first-login-done"
 [ -e "$MARKER" ] && exit 0
 mkdir -p "$HOME/.cache/bocchios"
-sleep 2
-if command -v xfconf-query >/dev/null 2>&1; then
-  xfconf-query -c xsettings -p /Net/ThemeName --create -t string -s "Arc-Dark" || true
-  xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "Papirus-Dark" || true
-  xfconf-query -c xsettings -p /Gtk/FontName --create -t string -s "Inter 9" || true
-  xfconf-query -c xfwm4 -p /general/theme --create -t string -s "Arc-Dark" || true
-  xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "/usr/share/backgrounds/bocchios/bocchios-aurora.svg" || true
-  xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/image-style --create -t int -s 5 || true
+
+# Wait for the XFCE settings daemon; early autostart can otherwise race it.
+ready=0
+i=0
+while [ "$i" -lt 30 ]; do
+  if xfconf-query -c xsettings -p /Net/ThemeName >/dev/null 2>&1; then
+    ready=1
+    break
+  fi
+  i=$((i + 1))
+  sleep 1
+done
+
+if [ "$ready" -ne 1 ]; then
+  # Do not write the marker: try again on the next login.
+  exit 0
 fi
+
+xfconf-query -c xsettings -p /Net/ThemeName --create -t string -s "Arc-Dark" || true
+xfconf-query -c xsettings -p /Net/IconThemeName --create -t string -s "Papirus-Dark" || true
+xfconf-query -c xsettings -p /Gtk/FontName --create -t string -s "Inter 9" || true
+xfconf-query -c xsettings -p /Gtk/MonospaceFontName --create -t string -s "JetBrains Mono 9" || true
+xfconf-query -c xfwm4 -p /general/theme --create -t string -s "Arc-Dark" || true
+xfconf-query -c xfwm4 -p /general/title_alignment --create -t string -s "center" || true
+# Prefer XFWM's simple non-composited path on older Intel graphics.
+xfconf-query -c xfwm4 -p /general/use_compositing --create -t bool -s false || true
+
+wallpaper=/usr/share/backgrounds/bocchios/bocchios-aurora.svg
+if [ -r "$wallpaper" ]; then
+  properties="$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)"
+  if [ -z "$properties" ]; then
+    xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "$wallpaper" || true
+  else
+    printf '%s\n' "$properties" | while IFS= read -r property; do
+      [ -n "$property" ] || continue
+      xfconf-query -c xfce4-desktop -p "$property" --create -t string -s "$wallpaper" || true
+    done
+  fi
+  xfdesktop --reload >/dev/null 2>&1 || true
+fi
+
 touch "$MARKER"

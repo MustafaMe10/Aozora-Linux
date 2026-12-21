@@ -2,48 +2,48 @@
 
 **A lightweight, expressive Debian-based desktop for older PCs.**
 
-bocchiOS is being developed for older x86_64 hardware, with the Toshiba Satellite L305 (Pentium T3400, 4 GB RAM, Intel GMA 4500-class graphics) as the primary test target.
+bocchiOS is being developed around the Toshiba Satellite L305 test target:
+Pentium T3400, 4 GB RAM, Intel GMA 4500-class graphics, and a mechanical HDD.
 
-## Design goals
+## Design
 
-- Debian 13 (Trixie) amd64 base.
-- XFCE desktop for low memory use and broad hardware compatibility.
-- A distinctive dark, rose-accented visual identity rather than a stock desktop.
-- Subtle window fades and shadows through Picom's XRender backend.
-- No expensive blur or always-on heavy animations: effects should not make the laptop unpleasant to use.
-- Reproducible live ISO builds through GitHub Actions.
+- Debian 13 (Trixie) amd64 and XFCE.
+- Dark plum / rose visual identity, Arc-Dark, Papirus-Dark, Inter and JetBrains Mono.
+- One slim top XFCE panel and one Plank dock at the bottom.
+- Original bocchiOS logo retained for system branding and Plymouth.
+- Multiple SVG wallpapers with a wallpaper switcher.
+- Custom Plymouth splash and a boot-animation selector.
+- Calamares graphical installer included in the live image.
 
-## Current status
+## Performance profile
 
-Early development scaffold. The first milestone is a bootable live ISO with the package set, desktop defaults, wallpaper, and compositor configuration in this repository. Hardware testing on the Toshiba is still required.
+The default profile favors responsiveness on older integrated graphics:
 
-## Build
+- XFCE compositing is disabled.
+- Picom is not started automatically (and is not in the default package set).
+- No blur, shadows, or expensive desktop animations.
+- A conservative LZ4 zram profile is enabled for memory pressure on 4 GB systems.
+- The XFCE desktop stays intentionally lean; the xfce4-goodies meta package is not installed.
 
-The GitHub Actions workflow in `.github/workflows/build-iso.yml` builds a Debian Live ISO and uploads it as an artifact. You can also build on a Debian 13 amd64 machine with `live-build` installed:
+Live USB performance can be slower than an installed system, especially when booting a compressed live filesystem from a slow USB drive. Hardware testing is still required before claiming performance targets.
 
-```bash
-sudo apt update
-sudo apt install live-build debootstrap squashfs-tools xorriso
-lb config
-sudo lb build
-```
+## Build and verification
 
-The output is normally named `live-image-amd64.hybrid.iso`.
+The GitHub Actions workflow builds a hybrid Debian Live ISO and uploads it with a `SHA256SUMS` file. Verify the ISO checksum before copying it to Ventoy or installing it.
 
-## Hardware notes
+The image is intended to boot in Live mode first. Test the desktop and hardware before using Calamares. **The installer can erase or repartition disks; review the target disk and partition plan carefully before confirming installation.**
 
-The Toshiba's Intel GMA 4500-class GPU is old. bocchiOS therefore defaults to XRender compositing and avoids blur-heavy effects. If compositing causes lag or graphical glitches, disable Picom from **Session and Startup → Application Autostart** or run:
+## Development status
 
-```bash
-pkill picom
-```
+This project is experimental. A successful CI build confirms that the image was produced, not that it has been tested on every machine. The Toshiba Satellite L305 is the primary real-hardware target.
 
 ## Project structure
 
 - `config/package-lists/`: packages installed in the live system.
-- `config/includes.chroot/`: files copied into the live filesystem.
-- `.github/workflows/`: automated ISO build.
+- `config/includes.chroot/`: desktop defaults, artwork, scripts and branding.
+- `config/hooks/live/`: live-build chroot hooks.
+- `.github/workflows/`: reproducible ISO build workflow.
 
 ## License
 
-The project configuration is licensed under MIT. Debian packages retain their own licenses.
+The project configuration is licensed under MIT. Debian packages and bundled upstream artwork retain their respective licenses.

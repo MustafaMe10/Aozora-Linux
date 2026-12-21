@@ -31,6 +31,13 @@ xfconf-query -c xfwm4 -p /general/title_alignment --create -t string -s "center"
 # Prefer XFWM's simple non-composited path on older Intel graphics.
 xfconf-query -c xfwm4 -p /general/use_compositing --create -t bool -s false || true
 
+# Keep one slim top panel; Plank is the only bottom dock.
+xfconf-query -c xfce4-panel -p /panels/panel-2 -r -R >/dev/null 2>&1 || true
+xfconf-query -c xfce4-panel -p /panels/panel-1/position --create -t string -s "p=11;x=0;y=0" || true
+xfconf-query -c xfce4-panel -p /panels/panel-1/size --create -t uint -s 34 || true
+xfconf-query -c xfce4-panel -p /panels/panel-1/length --create -t uint -s 100 || true
+xfce4-panel --restart >/dev/null 2>&1 || true
+
 wallpaper=/usr/share/backgrounds/bocchios/bocchios-aurora.svg
 if [ -r "$wallpaper" ]; then
   properties="$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)"

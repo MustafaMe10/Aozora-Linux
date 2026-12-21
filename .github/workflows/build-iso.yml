@@ -52,12 +52,16 @@ jobs:
                 --iso-volume "BOCCHIOS"
 
               lb build
+              test -n "$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+              sha256sum ./*.iso > SHA256SUMS
             '
 
-      - name: Upload ISO artifact
+      - name: Upload ISO and checksum
         uses: actions/upload-artifact@v4
         with:
           name: bocchios-live-amd64
-          path: "*.iso"
+          path: |
+            *.iso
+            SHA256SUMS
           if-no-files-found: error
           retention-days: 14

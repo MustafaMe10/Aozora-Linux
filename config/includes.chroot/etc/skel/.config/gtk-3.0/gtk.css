@@ -1,20 +1,37 @@
-/* bocchiOS Aurora: dark plum, rose and periwinkle. */
-@define-color theme_bg_color #171522;
+/* bocchiOS Aurora / Plum Glass GTK styling */
+@define-color theme_bg_color #11101b;
 @define-color theme_fg_color #f7f1fa;
-@define-color theme_base_color #211d30;
+@define-color theme_base_color #191725;
 @define-color theme_text_color #f7f1fa;
 @define-color theme_selected_bg_color #e889b2;
 @define-color theme_selected_fg_color #201824;
-@define-color bocchi_pink #e889b2;
-* { -GtkWidget-focus-line-width:1; outline-color:alpha(@bocchi_pink,0.55); }
-window,dialog,popover,menu { background-color:#171522; color:#f7f1fa; }
-headerbar { background-image:linear-gradient(to bottom,#302943,#211d30); color:#fff7fc; border-bottom:1px solid #514363; min-height:36px; }
-button { color:#f7f1fa; background-image:linear-gradient(to bottom,#3b324d,#2b263b); border:1px solid #514763; border-radius:9px; padding:5px 12px; box-shadow:none; }
-button:hover { background-image:linear-gradient(to bottom,#55405d,#3a304c); border-color:#e889b2; }
+@define-color bocchi_pink #f18abb;
+
+* { -GtkWidget-focus-line-width:1; outline-color:alpha(@bocchi_pink,0.65); }
+window,dialog,popover,menu { background-color:#11101b; color:#f7f1fa; }
+headerbar {
+ background-image:linear-gradient(to bottom,#30263f,#211b30);
+ color:#fff7fc; border-top:1px solid alpha(#ffffff,0.07);
+ border-bottom:1px solid alpha(@bocchi_pink,0.32); min-height:38px;
+}
+headerbar button.titlebutton { border-radius:999px; min-width:18px; min-height:18px; padding:0; }
+button {
+ color:#f7f1fa; background-image:linear-gradient(to bottom,#3b304d,#292337);
+ border:1px solid #514763; border-radius:9px; padding:5px 12px; box-shadow:none;
+}
+button:hover { background-image:linear-gradient(to bottom,#604264,#41304f); border-color:@bocchi_pink; }
 button:active,button:checked { background-image:none; background-color:#784866; color:#fff8fc; }
-entry,spinbutton,combobox,.view,treeview.view { background-color:#211d30; color:#f7f1fa; border:1px solid #49405e; border-radius:8px; }
-entry:focus,spinbutton:focus,combobox:focus { border-color:#e889b2; }
-*:selected,*:selected:focus { background-color:#e889b2; color:#201824; }
-switch:checked,check:checked,radio:checked { background-color:#e889b2; border-color:#e889b2; }
-progressbar progress,scale highlight,scrollbar slider { background-color:#e889b2; }
+entry,spinbutton,combobox,.view,treeview.view {
+ background-color:#191725; color:#f7f1fa; border:1px solid #49405e; border-radius:8px;
+}
+entry:focus,spinbutton:focus,combobox:focus { border-color:@bocchi_pink; }
+*:selected,*:selected:focus { background-color:@bocchi_pink; color:#201824; }
+switch:checked,check:checked,radio:checked { background-color:@bocchi_pink; border-color:@bocchi_pink; }
+progressbar progress,scale highlight,scrollbar slider { background-color:@bocchi_pink; }
 tooltip { background-color:#100e18; color:#fff7fc; border:1px solid #5a496b; border-radius:8px; }
+#xfce4-panel {
+ background-color:alpha(#100d1c,0.78);
+ border-bottom:1px solid alpha(@bocchi_pink,0.32);
+}
+#xfce4-panel button { background:transparent; border:0; border-radius:8px; box-shadow:none; }
+#xfce4-panel button:hover { background-color:alpha(@bocchi_pink,0.18); }

@@ -28,6 +28,7 @@ lightdm-gtk-greeter
 dbus-x11
 pkexec
 polkitd
+mate-polkit
 udisks2
 gvfs
 thunar-volman

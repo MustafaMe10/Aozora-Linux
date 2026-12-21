@@ -13,7 +13,7 @@ less
 htop
 fastfetch
 
-# Lean XFCE desktop and selected plugins (no xfce4-goodies meta bundle)
+# Lean XFCE desktop and selected plugins (avoid the xfce4-goodies meta package)
 xorg
 xfce4
 xfce4-whiskermenu-plugin
@@ -45,13 +45,17 @@ gtk2-engines-murrine
 lxappearance
 xfce4-terminal
 
-# Lightweight effects, dock and boot splash
-picom
+# Lightweight desktop and boot
 plank
 plymouth
 plymouth-themes
 initramfs-tools
 zenity
+
+# Installer and low-memory support
+calamares
+calamares-settings-debian
+zram-tools
 
 # Everyday apps
 firefox-esr

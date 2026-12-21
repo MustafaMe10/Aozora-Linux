@@ -43,6 +43,4 @@ if command -v gsettings >/dev/null 2>&1; then
   gsettings set "$schema" show-dock-item true || true
 fi
 
-xfwm4 --replace >/dev/null 2>&1 &
-sleep 1
 xfdesktop --reload >/dev/null 2>&1 || true

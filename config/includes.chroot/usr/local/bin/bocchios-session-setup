@@ -17,7 +17,7 @@ xfconf-query -c xfwm4 -p /general/use_compositing --create -t bool -s true || tr
 xfconf-query -c xfwm4 -p /general/show_frame_shadow --create -t bool -s false || true
 xfconf-query -c xfwm4 -p /general/show_popup_shadow --create -t bool -s false || true
 
-wallpaper=/usr/share/backgrounds/bocchios/bocchios-aurora.svg
+wallpaper=/usr/share/backgrounds/aozora/aozora-aurora.svg
 if [ -r "$wallpaper" ] && command -v xfconf-query >/dev/null 2>&1; then
   # Ensure a canonical property exists, then update every active monitor/workspace.
   xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "$wallpaper" || true
@@ -34,7 +34,7 @@ fi
 # Plank stores preferences in GSettings/dconf, not ~/.config/plank/dock1/settings.
 if command -v gsettings >/dev/null 2>&1; then
   schema="net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/"
-  gsettings set "$schema" theme 'BocchiGlass' || true
+  gsettings set "$schema" theme 'AozoraGlass' || true
   gsettings set "$schema" position 'bottom' || true
   gsettings set "$schema" alignment 'center' || true
   gsettings set "$schema" icon-size 44 || true

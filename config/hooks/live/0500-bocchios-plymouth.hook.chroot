@@ -2,8 +2,8 @@
 set -eu
 # Plymouth is loaded from initramfs, so select the theme and rebuild it now.
 if command -v plymouth-set-default-theme >/dev/null 2>&1; then
-  plymouth-set-default-theme -R bocchios
+  plymouth-set-default-theme -R aozora
 else
-  echo "bocchiOS: plymouth-set-default-theme is missing." >&2
+  echo "Aozora Linux: plymouth-set-default-theme is missing." >&2
   exit 1
 fi

@@ -2,16 +2,12 @@ name: Build Aozora Linux ISO
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "config/**"
-      - ".github/workflows/build-iso.yml"
-      - "README.md"
 
+# ISO builds are intentionally manual. Normal source commits must not trigger
+# long builds or cancel one another while the desktop is still being developed.
 concurrency:
-  group: aozora-iso-${{ github.ref }}
-  cancel-in-progress: true
+  group: aozora-iso-build
+  cancel-in-progress: false
 
 permissions:
   contents: read

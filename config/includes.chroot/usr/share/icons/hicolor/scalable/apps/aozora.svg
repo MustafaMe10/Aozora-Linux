@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Aozora Linux</title>
+  <defs>
+    <linearGradient id="blue" x1="100" y1="400" x2="390" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#123CCB"/><stop offset=".5" stop-color="#087CF0"/><stop offset="1" stop-color="#62E5FF"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="80" y1="350" x2="450" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1764E8"/><stop offset="1" stop-color="#69F2FF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#blue)" d="M239 65Q256 34 273 65L414 365Q430 397 399 410Q376 420 363 391L260 174Q256 165 252 174L149 391Q136 420 113 410Q82 397 98 365Z"/>
+  <path fill="#071A38" d="M256 211L214 302Q256 276 298 302Z"/>
+  <path fill="none" stroke="url(#cyan)" stroke-width="19" stroke-linecap="round" d="M65 342Q190 248 325 224Q407 209 452 226"/>
+  <path fill="none" stroke="url(#cyan)" stroke-width="12" stroke-linecap="round" d="M80 369Q232 334 370 273"/>
+  <path fill="#70EEFF" d="M414 91Q420 132 461 139Q420 146 414 187Q407 146 367 139Q407 132 414 91Z"/>
+</svg>

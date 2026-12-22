@@ -21,6 +21,8 @@ if [ -n "$source_entry" ]; then
     -e 's/^Comment=.*/Comment=Install Aozora Linux on this computer/' \
     -e 's|^Icon=.*|Icon=/usr/share/pixmaps/aozora-logo.png|' \
     /usr/share/applications/aozora-installer.desktop
+  # Do not leave Debian's old installer entry beside the Aozora one.
+  rm -f "$source_entry"
 else
   cat > /usr/share/applications/aozora-installer.desktop <<'DESKTOP'
 [Desktop Entry]
@@ -35,6 +37,8 @@ Terminal=false
 DESKTOP
 fi
 
+# Debian's helper autostart would create a second, Debian-branded desktop icon.
+rm -f /etc/xdg/autostart/calamares-desktop-icon.desktop
 install -d -m 0755 /etc/skel/Desktop
 install -m 0755 /usr/share/applications/aozora-installer.desktop "/etc/skel/Desktop/Install Aozora Linux.desktop"
 
@@ -52,7 +56,6 @@ if [ -d /etc/calamares/branding/debian ] && [ -f /etc/calamares/settings.conf ];
       install -m 0644 /usr/share/pixmaps/aozora-logo.png "/etc/calamares/branding/aozora/$logo"
     fi
   done
-  # Replace Debian's default welcome/slide artwork with the Aozora blue brand panel.
   for image in welcome.png slide1.png; do
     if [ -f "/etc/calamares/branding/aozora/$image" ]; then
       rsvg-convert -w 1200 -h 420 -o "/etc/calamares/branding/aozora/$image" /usr/share/pixmaps/bocchios-brand.svg

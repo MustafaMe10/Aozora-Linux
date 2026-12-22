@@ -1,9 +1,9 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=bocchiOS Control Center
-Comment=Personalize your bocchiOS desktop
-Exec=bocchios-control-center
-Icon=/usr/share/pixmaps/bocchios-logo.png
+Name=Aozora Linux Control Center
+Comment=Personalize your Aozora Linux desktop
+Exec=aozora-control-center
+Icon=/usr/share/pixmaps/aozora-logo.png
 Categories=Settings;System;
 Terminal=false

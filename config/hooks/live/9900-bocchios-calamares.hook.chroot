@@ -1,7 +1,14 @@
 #!/bin/sh
 set -eu
 
-# Reuse Debian's tested launcher when available; keep the real executable command.
+# Render the Aozora vector mark for Plymouth and Calamares consumers.
+if ! command -v rsvg-convert >/dev/null 2>&1; then
+  echo "Aozora Linux: rsvg-convert is required for raster installer/boot branding." >&2
+  exit 1
+fi
+rsvg-convert -w 512 -h 512 -o /usr/share/pixmaps/aozora-logo.png /usr/share/pixmaps/aozora-logo.svg
+chmod 0644 /usr/share/pixmaps/aozora-logo.png
+
 source_entry=""
 for candidate in /usr/share/applications/calamares-install-debian.desktop /usr/share/applications/install-debian.desktop; do
   if [ -r "$candidate" ]; then source_entry="$candidate"; break; fi
@@ -12,7 +19,7 @@ if [ -n "$source_entry" ]; then
     -e 's/^Name=.*/Name=Install Aozora Linux/' \
     -e 's/^GenericName=.*/GenericName=Aozora Linux Installer/' \
     -e 's/^Comment=.*/Comment=Install Aozora Linux on this computer/' \
-    -e 's|^Icon=.*|Icon=/usr/share/pixmaps/aozora-logo.svg|' \
+    -e 's|^Icon=.*|Icon=/usr/share/pixmaps/aozora-logo.png|' \
     /usr/share/applications/aozora-installer.desktop
 else
   cat > /usr/share/applications/aozora-installer.desktop <<'DESKTOP'
@@ -22,7 +29,7 @@ Type=Application
 Name=Install Aozora Linux
 Comment=Install Aozora Linux on this computer
 Exec=pkexec calamares -c /etc/calamares/settings.conf
-Icon=/usr/share/pixmaps/aozora-logo.svg
+Icon=/usr/share/pixmaps/aozora-logo.png
 Categories=System;
 Terminal=false
 DESKTOP
@@ -31,7 +38,6 @@ fi
 install -d -m 0755 /etc/skel/Desktop
 install -m 0755 /usr/share/applications/aozora-installer.desktop "/etc/skel/Desktop/Install Aozora Linux.desktop"
 
-# Keep Debian's tested module configuration while giving Calamares an Aozora identity.
 if [ -d /etc/calamares/branding/debian ] && [ -f /etc/calamares/settings.conf ]; then
   rm -rf /etc/calamares/branding/aozora
   cp -a /etc/calamares/branding/debian /etc/calamares/branding/aozora
@@ -41,6 +47,12 @@ if [ -d /etc/calamares/branding/debian ] && [ -f /etc/calamares/settings.conf ];
   if [ -f /etc/calamares/branding/aozora/branding.desc ]; then
     sed -i 's/Debian/Aozora Linux/g' /etc/calamares/branding/aozora/branding.desc
   fi
+  # Replace Debian's logo asset only when the branding file exists.
+  for logo in debian-logo.png logo.png; do
+    if [ -f "/etc/calamares/branding/aozora/$logo" ]; then
+      install -m 0644 /usr/share/pixmaps/aozora-logo.png "/etc/calamares/branding/aozora/$logo"
+    fi
+  done
 fi
 
 test -x /usr/bin/calamares || { echo "Calamares executable missing" >&2; exit 1; }

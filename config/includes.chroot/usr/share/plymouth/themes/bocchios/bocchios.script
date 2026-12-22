@@ -1,8 +1,8 @@
-// Aozora Linux boot splash. The image asset is kept as a compatibility fallback.
+// Aozora Linux boot splash using the generated Aozora vector-logo raster.
 Window.SetBackgroundTopColor(0.015,0.035,0.09);
 Window.SetBackgroundBottomColor(0.025,0.12,0.28);
-logo_original = Image("bocchios-logo.png");
-logo_image = logo_original.Scale(198,220);
+logo_original = Image("aozora-logo.png");
+logo_image = logo_original.Scale(198,198);
 logo_sprite = Sprite(logo_image);
 logo_sprite.SetX(Window.GetWidth()/2-logo_image.GetWidth()/2);
 logo_sprite.SetY(Window.GetHeight()/2-logo_image.GetHeight()/2-34);
@@ -10,11 +10,11 @@ logo_sprite.SetOpacity(0.96);
 caption = Image.Text("Aozora Linux",0.78,0.91,1.0);
 caption_sprite = Sprite(caption);
 caption_sprite.SetX(Window.GetWidth()/2-caption.GetWidth()/2);
-caption_sprite.SetY(Window.GetHeight()/2+112);
+caption_sprite.SetY(Window.GetHeight()/2+94);
 tagline = Image.Text("BLUE SKY. OPEN POSSIBILITIES.",0.40,0.78,1.0);
 tagline_sprite = Sprite(tagline);
 tagline_sprite.SetX(Window.GetWidth()/2-tagline.GetWidth()/2);
-tagline_sprite.SetY(Window.GetHeight()/2+145);
+tagline_sprite.SetY(Window.GetHeight()/2+127);
 pulse=0.86; direction=1;
 fun refresh_callback () {
  global pulse; global direction;

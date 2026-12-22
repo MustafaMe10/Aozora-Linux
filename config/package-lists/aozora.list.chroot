@@ -45,6 +45,7 @@ fonts-jetbrains-mono
 gtk2-engines-murrine
 lxappearance
 xfce4-terminal
+librsvg2-bin
 
 # Desktop and boot
 plank

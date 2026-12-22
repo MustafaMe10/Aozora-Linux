@@ -5,14 +5,14 @@ choice="$(zenity --list --radiolist \
   --title="Aozora Linux • Wallpaper Studio" \
   --text="Choose your desktop atmosphere" \
   --column="" --column="Wallpaper" \
-  TRUE "Aurora" FALSE "Rosewave" FALSE "Blue hour" FALSE "Cat spiral" \
+  TRUE "Aurora" FALSE "Ocean Flow" FALSE "Blue Hour" FALSE "Star Orbit" \
   --width=500 --height=340)" || exit 0
 
 case "$choice" in
   Aurora) file=/usr/share/backgrounds/bocchios/bocchios-aurora.svg ;;
-  Rosewave) file=/usr/share/backgrounds/bocchios/bocchios-rosewave.svg ;;
-  "Blue hour") file=/usr/share/backgrounds/bocchios/bocchios-bluehour.svg ;;
-  "Cat spiral") file=/usr/share/backgrounds/bocchios/bocchios-cat-spiral.svg ;;
+  "Ocean Flow") file=/usr/share/backgrounds/bocchios/bocchios-rosewave.svg ;;
+  "Blue Hour") file=/usr/share/backgrounds/bocchios/bocchios-bluehour.svg ;;
+  "Star Orbit") file=/usr/share/backgrounds/bocchios/bocchios-cat-spiral.svg ;;
   *) exit 0 ;;
 esac
 

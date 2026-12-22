@@ -47,10 +47,15 @@ if [ -d /etc/calamares/branding/debian ] && [ -f /etc/calamares/settings.conf ];
   if [ -f /etc/calamares/branding/aozora/branding.desc ]; then
     sed -i 's/Debian/Aozora Linux/g' /etc/calamares/branding/aozora/branding.desc
   fi
-  # Replace Debian's logo asset only when the branding file exists.
   for logo in debian-logo.png logo.png; do
     if [ -f "/etc/calamares/branding/aozora/$logo" ]; then
       install -m 0644 /usr/share/pixmaps/aozora-logo.png "/etc/calamares/branding/aozora/$logo"
+    fi
+  done
+  # Replace Debian's default welcome/slide artwork with the Aozora blue brand panel.
+  for image in welcome.png slide1.png; do
+    if [ -f "/etc/calamares/branding/aozora/$image" ]; then
+      rsvg-convert -w 1200 -h 420 -o "/etc/calamares/branding/aozora/$image" /usr/share/pixmaps/bocchios-brand.svg
     fi
   done
 fi

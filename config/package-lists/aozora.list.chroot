@@ -13,8 +13,9 @@ less
 htop
 fastfetch
 
-# Lean XFCE desktop
+# Lean XFCE desktop and legacy Intel graphics support
 xorg
+xserver-xorg-video-intel
 xfce4
 xfce4-whiskermenu-plugin
 xfce4-pulseaudio-plugin

@@ -1,6 +1,6 @@
 [PlankDockPreferences]
-Theme=BocchiGlass
-IconSize=44
+Theme=AozoraGlass
+IconSize=36
 ZoomEnabled=false
 IconShadowSize=0
 LaunchBounce=false
@@ -14,7 +14,7 @@ LockItems=false
 Alignment=center
 ItemsAlignment=center
 Position=bottom
-Offset=0
+Offset=4
 HideMode=1
 UnhideDelay=0
 HideDelay=250

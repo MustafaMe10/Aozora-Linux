@@ -8,12 +8,12 @@ xfconf-query -c xsettings -p /Gtk/FontName --create -t string -s "Inter 9" || tr
 xfconf-query -c xsettings -p /Gtk/MonospaceFontName --create -t string -s "JetBrains Mono 9" || true
 xfconf-query -c xfwm4 -p /general/theme --create -t string -s "Arc-Dark" || true
 xfconf-query -c xfwm4 -p /general/title_alignment --create -t string -s "center" || true
-# XFWM XRender compositing is required for Plank transparency.
+# Keep compositor effects enabled for the translucent panel and dock.
 xfconf-query -c xfwm4 -p /general/use_compositing --create -t bool -s true || true
 xfconf-query -c xfwm4 -p /general/show_frame_shadow --create -t bool -s false || true
 xfconf-query -c xfwm4 -p /general/show_popup_shadow --create -t bool -s false || true
 
-wallpaper=/usr/share/backgrounds/bocchios/bocchios-aurora.svg
+wallpaper=/usr/share/backgrounds/aozora/aozora-flow.svg
 if [ -r "$wallpaper" ] && command -v xfconf-query >/dev/null 2>&1; then
   xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "$wallpaper" || true
   properties="$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)"
@@ -26,13 +26,13 @@ if [ -r "$wallpaper" ] && command -v xfconf-query >/dev/null 2>&1; then
   xfdesktop --reload >/dev/null 2>&1 || true
 fi
 
-# Plank uses a GSettings schema; keep the on-disk theme directory identifier.
+# Plank uses a GSettings schema; keep its theme and icon size aligned with Aozora.
 if command -v gsettings >/dev/null 2>&1; then
   schema="net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/"
-  gsettings set "$schema" theme 'BocchiGlass' || true
+  gsettings set "$schema" theme 'AozoraGlass' || true
   gsettings set "$schema" position 'bottom' || true
   gsettings set "$schema" alignment 'center' || true
-  gsettings set "$schema" icon-size 44 || true
+  gsettings set "$schema" icon-size 36 || true
   gsettings set "$schema" zoom-enabled false || true
   gsettings set "$schema" hide-mode 'intelligent' || true
   gsettings set "$schema" show-dock-item true || true

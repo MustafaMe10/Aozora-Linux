@@ -3,19 +3,24 @@ set -eu
 
 theme_dir=/usr/share/grub/themes/aozora
 install -d -m 0755 "$theme_dir"
-rsvg-convert -w 1920 -h 1080 -o "$theme_dir/background.png" /usr/share/backgrounds/bocchios/bocchios-gradient.svg
+rsvg-convert -w 1920 -h 1080 -o "$theme_dir/background.png" /usr/share/backgrounds/aozora/aozora-flow.svg
 rsvg-convert -w 256 -h 256 -o "$theme_dir/logo.png" /usr/share/pixmaps/aozora-logo.svg
 chmod 0644 "$theme_dir/background.png" "$theme_dir/logo.png"
 
 install -d -m 0755 /etc/default/grub.d
 cat > /etc/default/grub.d/99-aozora-theme.cfg <<'GRUBCFG'
-# Aozora Linux branded GRUB menu
+# Aozora Linux branded GRUB menu.
+# Normal boots go straight to Aozora; hold Shift (legacy BIOS) or tap Esc (UEFI)
+# during startup to reveal the GRUB menu when needed.
+GRUB_DEFAULT=0
 GRUB_DISTRIBUTOR="Aozora Linux"
 GRUB_THEME="/usr/share/grub/themes/aozora/theme.txt"
 GRUB_GFXMODE="1024x768,800x600,auto"
 GRUB_GFXPAYLOAD_LINUX="keep"
-GRUB_TIMEOUT_STYLE="menu"
-GRUB_TIMEOUT=5
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_TIMEOUT=2
+GRUB_RECORDFAIL_TIMEOUT=3
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
 GRUBCFG
 
 # Refresh only when a usable GRUB installation exists in this root.

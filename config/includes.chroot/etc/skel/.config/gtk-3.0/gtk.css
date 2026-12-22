@@ -1,37 +1,38 @@
-/* bocchiOS Aurora / Plum Glass GTK styling */
-@define-color theme_bg_color #11101b;
-@define-color theme_fg_color #f7f1fa;
-@define-color theme_base_color #191725;
-@define-color theme_text_color #f7f1fa;
-@define-color theme_selected_bg_color #e889b2;
-@define-color theme_selected_fg_color #201824;
-@define-color bocchi_pink #f18abb;
+/* Aozora Linux • deep-blue glass desktop */
+@define-color theme_bg_color #071326;
+@define-color theme_fg_color #eaf5ff;
+@define-color theme_base_color #0b1a30;
+@define-color theme_text_color #eaf5ff;
+@define-color theme_selected_bg_color #087cf0;
+@define-color theme_selected_fg_color #ffffff;
+@define-color aozora_blue #168bff;
+@define-color aozora_cyan #68e8ff;
 
-* { -GtkWidget-focus-line-width:1; outline-color:alpha(@bocchi_pink,0.65); }
-window,dialog,popover,menu { background-color:#11101b; color:#f7f1fa; }
+* { -GtkWidget-focus-line-width: 1; outline-color: alpha(@aozora_cyan,0.7); }
+window, dialog, popover, menu { background-color: #08162a; color: #eaf5ff; }
 headerbar {
- background-image:linear-gradient(to bottom,#30263f,#211b30);
- color:#fff7fc; border-top:1px solid alpha(#ffffff,0.07);
- border-bottom:1px solid alpha(@bocchi_pink,0.32); min-height:38px;
+ background-image: linear-gradient(to bottom,#142c4b,#0b1c34);
+ color: #f4fbff; border-top: 1px solid alpha(#ffffff,0.07);
+ border-bottom: 1px solid alpha(@aozora_cyan,0.25); min-height: 38px;
 }
-headerbar button.titlebutton { border-radius:999px; min-width:18px; min-height:18px; padding:0; }
+headerbar button.titlebutton { border-radius: 999px; min-width: 18px; min-height: 18px; padding: 0; }
 button {
- color:#f7f1fa; background-image:linear-gradient(to bottom,#3b304d,#292337);
- border:1px solid #514763; border-radius:9px; padding:5px 12px; box-shadow:none;
+ color: #eaf5ff; background-image: linear-gradient(to bottom,#1b3a60,#102844);
+ border: 1px solid #285078; border-radius: 10px; padding: 6px 13px; box-shadow: none;
 }
-button:hover { background-image:linear-gradient(to bottom,#604264,#41304f); border-color:@bocchi_pink; }
-button:active,button:checked { background-image:none; background-color:#784866; color:#fff8fc; }
-entry,spinbutton,combobox,.view,treeview.view {
- background-color:#191725; color:#f7f1fa; border:1px solid #49405e; border-radius:8px;
+button:hover { background-image: linear-gradient(to bottom,#245487,#17416d); border-color: @aozora_cyan; }
+button:active, button:checked { background-image: none; background-color: #075fbd; color: #ffffff; }
+entry, spinbutton, combobox, .view, treeview.view {
+ background-color: #091a30; color: #eaf5ff; border: 1px solid #254766; border-radius: 9px;
 }
-entry:focus,spinbutton:focus,combobox:focus { border-color:@bocchi_pink; }
-*:selected,*:selected:focus { background-color:@bocchi_pink; color:#201824; }
-switch:checked,check:checked,radio:checked { background-color:@bocchi_pink; border-color:@bocchi_pink; }
-progressbar progress,scale highlight,scrollbar slider { background-color:@bocchi_pink; }
-tooltip { background-color:#100e18; color:#fff7fc; border:1px solid #5a496b; border-radius:8px; }
+entry:focus, spinbutton:focus, combobox:focus { border-color: @aozora_cyan; }
+*:selected, *:selected:focus { background-color: #087cf0; color: #ffffff; }
+switch:checked, check:checked, radio:checked { background-color: #087cf0; border-color: @aozora_cyan; }
+progressbar progress, scale highlight, scrollbar slider { background-color: #168bff; }
+tooltip { background-color: #061326; color: #f4fbff; border: 1px solid #28618d; border-radius: 8px; }
 #xfce4-panel {
- background-color:alpha(#100d1c,0.78);
- border-bottom:1px solid alpha(@bocchi_pink,0.32);
+ background-color: alpha(#061326,0.86);
+ border-bottom: 1px solid alpha(@aozora_cyan,0.24);
 }
-#xfce4-panel button { background:transparent; border:0; border-radius:8px; box-shadow:none; }
-#xfce4-panel button:hover { background-color:alpha(@bocchi_pink,0.18); }
+#xfce4-panel button { background: transparent; border: 0; border-radius: 9px; box-shadow: none; }
+#xfce4-panel button:hover { background-color: alpha(@aozora_blue,0.2); }

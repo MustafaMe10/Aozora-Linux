@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Build Debian Live ISO in a privileged Debian container
+      - name: Build Debian Live ISO with branded BIOS and UEFI boot menus
         run: |
           docker run --privileged --rm \
             -v "$GITHUB_WORKSPACE:/work" \
@@ -26,11 +26,24 @@ jobs:
             node:24-trixie \
             bash -euxo pipefail -c '
               apt-get update
-              apt-get install -y --no-install-recommends live-build debootstrap squashfs-tools xorriso debian-archive-keyring ca-certificates
+              apt-get install -y --no-install-recommends live-build debootstrap squashfs-tools xorriso debian-archive-keyring ca-certificates librsvg2-bin grub-pc-bin grub-efi-amd64-bin
+              # Start from Debian live-builds complete bootloader templates, then
+              # overlay Aozora-owned GRUB theme files.
+              mkdir -p config/bootloaders
+              cp -a /usr/share/live/build/bootloaders/. config/bootloaders/
+              cp -a config/bootloaders-overrides/. config/bootloaders/
+              # UEFI GRUB theme artwork.
+              mkdir -p config/bootloaders/grub-pc/live-theme
+              rsvg-convert -w 1920 -h 1080 -o config/bootloaders/grub-pc/live-theme/background.png config/includes.chroot/usr/share/grub/themes/aozora/background.svg
+              rsvg-convert -w 256 -h 256 -o config/bootloaders/grub-pc/live-theme/logo.png config/includes.chroot/usr/share/pixmaps/aozora-logo.svg
+              # Legacy BIOS Syslinux/ISOLINUX splash artwork.
+              rsvg-convert -w 640 -h 480 -o config/bootloaders/splash.png config/includes.chroot/usr/share/grub/themes/aozora/background.svg
+              rm -f config/bootloaders/splash.svg
               lb config \
                 --distribution trixie \
                 --architectures amd64 \
                 --binary-images iso-hybrid \
+                --bootloaders "grub-pc grub-efi" \
                 --archive-areas "main contrib non-free non-free-firmware" \
                 --mirror-bootstrap https://deb.debian.org/debian/ \
                 --mirror-chroot https://deb.debian.org/debian/ \
@@ -45,7 +58,7 @@ jobs:
                 --iso-publisher "Aozora Linux Project" \
                 --iso-volume "AOZORA_LINUX"
               lb build
-              test -n "$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+              test -n "$(find . -maxdepth 1 -type f -name "*.iso" -print -quit)"
               sha256sum ./*.iso > SHA256SUMS
             '
       - name: Upload ISO and checksum

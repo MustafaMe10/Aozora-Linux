@@ -5,10 +5,11 @@ choice="$(zenity --list --radiolist \
   --title="Aozora Linux • Wallpaper Studio" \
   --text="Choose your desktop atmosphere" \
   --column="" --column="Wallpaper" \
-  TRUE "Aurora" FALSE "Ocean Flow" FALSE "Blue Hour" FALSE "Star Orbit" \
-  --width=500 --height=340)" || exit 0
+  TRUE "Aozora Flow" FALSE "Aurora" FALSE "Ocean Flow" FALSE "Blue Hour" FALSE "Star Orbit" \
+  --width=500 --height=360)" || exit 0
 
 case "$choice" in
+  "Aozora Flow") file=/usr/share/backgrounds/aozora/aozora-flow.svg ;;
   Aurora) file=/usr/share/backgrounds/bocchios/bocchios-aurora.svg ;;
   "Ocean Flow") file=/usr/share/backgrounds/bocchios/bocchios-rosewave.svg ;;
   "Blue Hour") file=/usr/share/backgrounds/bocchios/bocchios-bluehour.svg ;;

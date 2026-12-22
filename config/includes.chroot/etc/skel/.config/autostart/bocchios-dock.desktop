@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=bocchiOS Dock
+Name=Aozora Linux Dock
 Comment=Lightweight bottom application dock
 Exec=plank
 OnlyShowIn=XFCE;

@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=bocchiOS First Login Setup
-Comment=Apply the bocchiOS desktop defaults once
+Name=Aozora Linux First Login Setup
+Comment=Apply the Aozora Linux desktop defaults once
 Exec=/usr/local/bin/bocchios-session-setup
 OnlyShowIn=XFCE;
 NoDisplay=true

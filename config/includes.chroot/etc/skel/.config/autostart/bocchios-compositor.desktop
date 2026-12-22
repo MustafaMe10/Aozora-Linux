@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=bocchiOS Window Effects (optional)
-Comment=Picom is kept available for manual use; disabled by default for older Intel graphics.
+Name=Aozora Linux Window Effects (optional)
+Comment=Picom is available for manual use; disabled by default for older graphics.
 Exec=picom --config %h/.config/picom/picom.conf
 OnlyShowIn=XFCE;
 Hidden=true

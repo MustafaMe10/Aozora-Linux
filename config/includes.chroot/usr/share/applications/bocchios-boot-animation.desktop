@@ -2,8 +2,8 @@
 Version=1.0
 Type=Application
 Name=Boot Animation
-Comment=Choose the bocchiOS startup animation
-Exec=bocchios-boot-animation
-Icon=/usr/share/pixmaps/bocchios-logo.png
+Comment=Choose the Aozora Linux startup animation
+Exec=/usr/bin/bocchios-boot-animation
+Icon=/usr/share/pixmaps/aozora-logo.svg
 Categories=Settings;System;
 Terminal=false

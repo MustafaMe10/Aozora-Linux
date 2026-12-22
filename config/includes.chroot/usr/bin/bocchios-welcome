@@ -1,3 +1,3 @@
 #!/bin/sh
 set -eu
-zenity --info --title="Welcome to bocchiOS" --window-icon="/usr/share/pixmaps/bocchios-logo.png" --width=600 --no-wrap --text="<span size='xx-large' weight='bold' foreground='#e889b2'>Welcome to bocchiOS</span>\n\n<b>A little different. Light on its feet.</b>\n\nYour desktop is ready. Open the bocchiOS Control Center to personalize your setup, choose one of the included wallpapers, or change the boot animation.\n\n<b>Designed for everyday use, even on older PCs.</b>"
+zenity --info --title="Welcome to Aozora Linux" --window-icon="/usr/share/pixmaps/aozora-logo.png" --width=600 --no-wrap --text="<span size='xx-large' weight='bold' foreground='#e889b2'>Welcome to Aozora Linux</span>\n\n<b>A little different. Light on its feet.</b>\n\nYour desktop is ready. Open the Aozora Linux Control Center to personalize your setup, choose one of the included wallpapers, or change the boot animation.\n\n<b>Designed for everyday use, even on older PCs.</b>"

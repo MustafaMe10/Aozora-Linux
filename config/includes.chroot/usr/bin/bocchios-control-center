@@ -1,13 +1,13 @@
 #!/bin/sh
 set -eu
-choice="$(zenity --list --title="bocchiOS Control Center" --text="Personalize your desktop" --column="Setting" "Appearance" "Wallpaper" "Display" "Keyboard" "Mouse and Touchpad" "Power" "Boot Animation" "Welcome" --width=440 --height=360)" || exit 0
+choice="$(zenity --list --title="Aozora Linux Control Center" --text="Personalize your desktop" --column="Setting" "Appearance" "Wallpaper" "Display" "Keyboard" "Mouse and Touchpad" "Power" "Boot Animation" "Welcome" --width=440 --height=360)" || exit 0
 case "$choice" in
  Appearance) exec xfce4-appearance-settings ;;
- Wallpaper) exec bocchios-wallpaper ;;
+ Wallpaper) exec aozora-wallpaper ;;
  Display) exec xfce4-display-settings ;;
  Keyboard) exec xfce4-keyboard-settings ;;
  "Mouse and Touchpad") exec xfce4-mouse-settings ;;
  Power) exec xfce4-power-manager-settings ;;
- "Boot Animation") exec bocchios-boot-animation ;;
- Welcome) exec bocchios-welcome ;;
+ "Boot Animation") exec aozora-boot-animation ;;
+ Welcome) exec aozora-welcome ;;
 esac

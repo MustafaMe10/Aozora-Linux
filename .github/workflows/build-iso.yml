@@ -58,8 +58,49 @@ jobs:
                 --iso-publisher "Aozora Linux Project" \
                 --iso-volume "AOZORA_LINUX"
               lb build
-              test -n "$(find . -maxdepth 1 -type f -name "*.iso" -print -quit)"
-              sha256sum ./*.iso > SHA256SUMS
+
+              # Verify the actual built ISO payload, not just source-tree files.
+              ISO="$(find . -maxdepth 1 -type f -name "*.iso" -print -quit)"
+              test -n "$ISO"
+              test -f binary/live/filesystem.squashfs
+              test -f binary/boot/grub/live-theme/theme.txt
+              test -f binary/boot/grub/live-theme/background.png
+              test -f binary/boot/grub/live-theme/logo.png
+              grep -R -q "live-theme/theme.txt" binary/boot/grub
+              test -f config/bootloaders/splash.png
+              test ! -e config/bootloaders/splash.svg
+
+              VERIFY_ROOT="$(mktemp -d)"
+              unsquashfs -f -d "$VERIFY_ROOT" binary/live/filesystem.squashfs \
+                usr/share/backgrounds/aozora/aozora-flow.svg \
+                usr/share/plank/themes/AozoraGlass/dock.theme \
+                etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml \
+                etc/skel/.config/plank/dock1/settings \
+                usr/local/bin/bocchios-session-setup \
+                usr/bin/bocchios-wallpaper \
+                usr/share/grub/themes/aozora/theme.txt \
+                usr/share/grub/themes/aozora/background.png \
+                usr/share/grub/themes/aozora/logo.png \
+                etc/default/grub.d/99-aozora-theme.cfg \
+                etc/calamares/settings.conf \
+                etc/calamares/branding/aozora/branding.desc \
+                etc/calamares/branding/aozora/aozora-logo.png \
+                usr/bin/calamares \
+                usr/bin/calamares-install-debian \
+                usr/share/applications/aozora-installer.desktop
+              test -x "$VERIFY_ROOT/usr/local/bin/bocchios-session-setup"
+              test -x "$VERIFY_ROOT/usr/bin/bocchios-wallpaper"
+              grep -q "aozora-flow.svg" "$VERIFY_ROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml"
+              grep -q "AozoraGlass" "$VERIFY_ROOT/usr/share/plank/themes/AozoraGlass/dock.theme"
+              grep -q "AozoraGlass" "$VERIFY_ROOT/usr/local/bin/bocchios-session-setup"
+              grep -q "icon-size 36" "$VERIFY_ROOT/usr/local/bin/bocchios-session-setup"
+              grep -q "GRUB_THEME=/usr/share/grub/themes/aozora/theme.txt" "$VERIFY_ROOT/etc/default/grub.d/99-aozora-theme.cfg"
+              grep -q "branding: aozora" "$VERIFY_ROOT/etc/calamares/settings.conf"
+              grep -q "Name=Install Aozora Linux" "$VERIFY_ROOT/usr/share/applications/aozora-installer.desktop"
+              grep -q "Exec=calamares-install-debian" "$VERIFY_ROOT/usr/share/applications/aozora-installer.desktop"
+              test -f "$VERIFY_ROOT/etc/calamares/branding/aozora/logo.png"
+              rm -rf "$VERIFY_ROOT"
+              sha256sum "$ISO" > SHA256SUMS
             '
       - name: Upload ISO and checksum
         uses: actions/upload-artifact@v4

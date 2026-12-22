@@ -29,8 +29,9 @@ else
 Version=1.0
 Type=Application
 Name=Install Aozora Linux
+GenericName=Aozora Linux Installer
 Comment=Install Aozora Linux on this computer
-Exec=pkexec calamares -c /etc/calamares/settings.conf
+Exec=pkexec calamares
 Icon=/usr/share/pixmaps/aozora-logo.png
 Categories=System;
 Terminal=false
@@ -56,12 +57,16 @@ if [ -d /etc/calamares/branding/debian ] && [ -f /etc/calamares/settings.conf ];
       install -m 0644 /usr/share/pixmaps/aozora-logo.png "/etc/calamares/branding/aozora/$logo"
     fi
   done
+  # Use Aozora artwork, not the previous distro's branding asset.
   for image in welcome.png slide1.png; do
     if [ -f "/etc/calamares/branding/aozora/$image" ]; then
-      rsvg-convert -w 1200 -h 420 -o "/etc/calamares/branding/aozora/$image" /usr/share/pixmaps/bocchios-brand.svg
+      rsvg-convert -w 1200 -h 420 -o "/etc/calamares/branding/aozora/$image" /usr/share/backgrounds/aozora/aozora-flow.svg
     fi
   done
 fi
 
 test -x /usr/bin/calamares || { echo "Calamares executable missing" >&2; exit 1; }
+test -x /usr/bin/calamares-install-debian || { echo "Calamares Debian wrapper missing" >&2; exit 1; }
 test -f /etc/calamares/settings.conf || { echo "Calamares settings missing" >&2; exit 1; }
+grep -q 'branding: aozora' /etc/calamares/settings.conf || { echo "Aozora Calamares branding was not selected" >&2; exit 1; }
+test -f /etc/calamares/branding/aozora/branding.desc || { echo "Aozora Calamares branding assets missing" >&2; exit 1; }

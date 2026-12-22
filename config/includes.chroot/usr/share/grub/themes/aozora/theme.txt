@@ -7,6 +7,14 @@ message-font: "unicode"
 message-color: "#b9eaff"
 terminal-font: "unicode"
 
++ image {
+  file = "logo.png"
+  left = 78%
+  top = 10%
+  width = 150
+  height = 150
+}
+
 + boot_menu {
   left = 8%
   top = 30%

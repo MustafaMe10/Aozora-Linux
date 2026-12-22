@@ -2,8 +2,8 @@
 set -eu
 case "${1:-}" in
   bocchios) theme=bocchios ;;
-  default) theme=spinner ;;
-  *) echo "Usage: bocchios-set-boot-theme {default|bocchios}" >&2; exit 2 ;;
+  spinner|default) theme=spinner ;;
+  *) echo "Usage: bocchios-set-boot-theme {spinner|bocchios}" >&2; exit 2 ;;
 esac
 command -v plymouth-set-default-theme >/dev/null 2>&1 || {
   echo "Plymouth theme selector is not installed." >&2

@@ -2,10 +2,10 @@
 TopRoundness=18
 BottomRoundness=18
 LineWidth=1
-OuterStrokeColor=245;;139;;202;;185
-FillStartColor=24;;17;;38;;142
-FillEndColor=14;;12;;27;;142
-InnerStrokeColor=255;;220;;244;;35
+OuterStrokeColor=67;;157;;255;;190
+FillStartColor=13;;35;;75;;205
+FillEndColor=5;;18;;43;;205
+InnerStrokeColor=116;;221;;255;;45
 
 [PlankDockTheme]
 HorizPadding=10

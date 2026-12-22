@@ -1,8 +1,10 @@
 #!/bin/sh
 set -eu
-# Plymouth is loaded from initramfs, so select the theme and rebuild it now.
+# The theme directory and theme identifier are intentionally kept stable;
+# only the visible Plymouth branding is being changed.
 if command -v plymouth-set-default-theme >/dev/null 2>&1; then
-  plymouth-set-default-theme -R aozora
+  test -f /usr/share/plymouth/themes/bocchios/bocchios.plymouth
+  plymouth-set-default-theme bocchios -R
 else
   echo "Aozora Linux: plymouth-set-default-theme is missing." >&2
   exit 1

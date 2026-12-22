@@ -9,10 +9,10 @@ choice="$(zenity --list --radiolist \
   --width=500 --height=340)" || exit 0
 
 case "$choice" in
-  Aurora) file=/usr/share/backgrounds/aozora/aozora-aurora.svg ;;
-  Rosewave) file=/usr/share/backgrounds/aozora/aozora-rosewave.svg ;;
-  "Blue hour") file=/usr/share/backgrounds/aozora/aozora-bluehour.svg ;;
-  "Cat spiral") file=/usr/share/backgrounds/aozora/aozora-cat-spiral.svg ;;
+  Aurora) file=/usr/share/backgrounds/bocchios/bocchios-aurora.svg ;;
+  Rosewave) file=/usr/share/backgrounds/bocchios/bocchios-rosewave.svg ;;
+  "Blue hour") file=/usr/share/backgrounds/bocchios/bocchios-bluehour.svg ;;
+  "Cat spiral") file=/usr/share/backgrounds/bocchios/bocchios-cat-spiral.svg ;;
   *) exit 0 ;;
 esac
 
@@ -21,7 +21,6 @@ if [ ! -r "$file" ]; then
   exit 1
 fi
 
-# Wait briefly for the XFCE desktop channel to become available.
 i=0
 while [ "$i" -lt 10 ]; do
   if xfconf-query -c xfce4-desktop -l >/dev/null 2>&1; then break; fi
@@ -48,7 +47,6 @@ if [ "$failed" -ne 0 ]; then
   zenity --error --title="Aozora Linux" --text="XFCE could not apply the wallpaper. Please try again after the desktop finishes loading."
   exit 1
 fi
-
 xfdesktop --reload >/dev/null 2>&1 || true
 sleep 1
 zenity --info --title="Aozora Linux • Wallpaper Studio" --text="Wallpaper set to $choice."

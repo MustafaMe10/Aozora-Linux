@@ -2,8 +2,8 @@
 Version=1.0
 Type=Application
 Name=Change Wallpaper
-Comment=Choose a Aozora Linux wallpaper
-Exec=aozora-wallpaper
+Comment=Choose an Aozora Linux wallpaper
+Exec=/usr/bin/bocchios-wallpaper
 Icon=preferences-desktop-wallpaper
 Categories=Settings;DesktopSettings;
 Terminal=false

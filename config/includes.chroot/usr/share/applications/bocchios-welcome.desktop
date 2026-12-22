@@ -1,9 +1,9 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Welcome to bocchiOS
+Name=Welcome to Aozora Linux
 Comment=Meet your new desktop
-Exec=bocchios-welcome
-Icon=/usr/share/pixmaps/bocchios-logo.png
+Exec=aozora-welcome
+Icon=/usr/share/pixmaps/aozora-logo.png
 Categories=System;
 Terminal=false

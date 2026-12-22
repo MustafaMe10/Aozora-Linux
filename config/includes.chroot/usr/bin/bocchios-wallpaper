@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+
+choice="$(zenity --list --radiolist \
+  --title="Aozora Linux • Wallpaper Studio" \
+  --text="Choose your desktop atmosphere" \
+  --column="" --column="Wallpaper" \
+  TRUE "Aozora Flow" FALSE "Aurora" FALSE "Ocean Flow" FALSE "Blue Hour" FALSE "Star Orbit" \
+  --width=500 --height=360)" || exit 0
+
+case "$choice" in
+  "Aozora Flow") file=/usr/share/backgrounds/aozora/aozora-flow.svg ;;
+  Aurora) file=/usr/share/backgrounds/bocchios/bocchios-aurora.svg ;;
+  "Ocean Flow") file=/usr/share/backgrounds/bocchios/bocchios-rosewave.svg ;;
+  "Blue Hour") file=/usr/share/backgrounds/bocchios/bocchios-bluehour.svg ;;
+  "Star Orbit") file=/usr/share/backgrounds/bocchios/bocchios-cat-spiral.svg ;;
+  *) exit 0 ;;
+esac
+
+if [ ! -r "$file" ]; then
+  zenity --error --title="Aozora Linux" --text="Wallpaper file is missing:\n$file"
+  exit 1
+fi
+
+i=0
+while [ "$i" -lt 10 ]; do
+  if xfconf-query -c xfce4-desktop -l >/dev/null 2>&1; then break; fi
+  i=$((i + 1))
+  sleep 1
+done
+
+properties="$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)"
+if [ -z "$properties" ]; then
+  property=/backdrop/screen0/monitor0/workspace0/last-image
+  xfconf-query -c xfce4-desktop -p "$property" --create -t string -s "$file"
+  properties="$property"
+fi
+
+failed=0
+while IFS= read -r property; do
+  [ -n "$property" ] || continue
+  xfconf-query -c xfce4-desktop -p "$property" --set "$file" || failed=1
+done <<EOF
+$properties
+EOF
+
+if [ "$failed" -ne 0 ]; then
+  zenity --error --title="Aozora Linux" --text="XFCE could not apply the wallpaper. Please try again after the desktop finishes loading."
+  exit 1
+fi
+xfdesktop --reload >/dev/null 2>&1 || true
+sleep 1
+zenity --info --title="Aozora Linux • Wallpaper Studio" --text="Wallpaper set to $choice."

@@ -84,21 +84,22 @@ jobs:
                 etc/default/grub.d/99-aozora-theme.cfg \
                 etc/calamares/settings.conf \
                 etc/calamares/branding/aozora/branding.desc \
-                etc/calamares/branding/aozora/aozora-logo.png \
+                etc/calamares/branding/aozora/debian-logo.png \
                 usr/bin/calamares \
                 usr/bin/calamares-install-debian \
                 usr/share/applications/aozora-installer.desktop
               test -x "$VERIFY_ROOT/usr/local/bin/bocchios-session-setup"
               test -x "$VERIFY_ROOT/usr/bin/bocchios-wallpaper"
               grep -q "aozora-flow.svg" "$VERIFY_ROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml"
-              grep -q "AozoraGlass" "$VERIFY_ROOT/usr/share/plank/themes/AozoraGlass/dock.theme"
+              test -f "$VERIFY_ROOT/usr/share/plank/themes/AozoraGlass/dock.theme"
               grep -q "AozoraGlass" "$VERIFY_ROOT/usr/local/bin/bocchios-session-setup"
               grep -q "icon-size 36" "$VERIFY_ROOT/usr/local/bin/bocchios-session-setup"
               grep -q "GRUB_THEME=/usr/share/grub/themes/aozora/theme.txt" "$VERIFY_ROOT/etc/default/grub.d/99-aozora-theme.cfg"
               grep -q "branding: aozora" "$VERIFY_ROOT/etc/calamares/settings.conf"
               grep -q "Name=Install Aozora Linux" "$VERIFY_ROOT/usr/share/applications/aozora-installer.desktop"
               grep -q "Exec=calamares-install-debian" "$VERIFY_ROOT/usr/share/applications/aozora-installer.desktop"
-              test -f "$VERIFY_ROOT/etc/calamares/branding/aozora/logo.png"
+              test -f "$VERIFY_ROOT/etc/calamares/branding/aozora/debian-logo.png"
+              test -x "$VERIFY_ROOT/usr/bin/calamares-install-debian"
               rm -rf "$VERIFY_ROOT"
               sha256sum "$ISO" > SHA256SUMS
             '

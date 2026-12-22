@@ -13,6 +13,10 @@ less
 htop
 fastfetch
 
+# GRUB tooling for the installed system's Aozora boot theme
+grub-common
+grub2-common
+
 # Lean XFCE desktop and legacy Intel graphics support
 xorg
 xserver-xorg-video-intel

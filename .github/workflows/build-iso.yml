@@ -94,7 +94,7 @@ jobs:
               test -f "$VERIFY_ROOT/usr/share/plank/themes/AozoraGlass/dock.theme"
               grep -q "AozoraGlass" "$VERIFY_ROOT/usr/local/bin/bocchios-session-setup"
               grep -q "icon-size 36" "$VERIFY_ROOT/usr/local/bin/bocchios-session-setup"
-              grep -q "GRUB_THEME=/usr/share/grub/themes/aozora/theme.txt" "$VERIFY_ROOT/etc/default/grub.d/99-aozora-theme.cfg"
+              grep -q 'GRUB_THEME="/usr/share/grub/themes/aozora/theme.txt"' "$VERIFY_ROOT/etc/default/grub.d/99-aozora-theme.cfg"
               grep -q "branding: aozora" "$VERIFY_ROOT/etc/calamares/settings.conf"
               grep -q "Name=Install Aozora Linux" "$VERIFY_ROOT/usr/share/applications/aozora-installer.desktop"
               grep -q "Exec=calamares-install-debian" "$VERIFY_ROOT/usr/share/applications/aozora-installer.desktop"

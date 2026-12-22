@@ -41,9 +41,11 @@ jobs:
                 --mirror-binary https://deb.debian.org/debian/ \
                 --mirror-chroot-security https://security.debian.org/debian-security/ \
                 --mirror-binary-security https://security.debian.org/debian-security/ \
-                --debian-installer live \
-                --bootappend-live "boot=live components quiet splash" \
-                --iso-application "Aozora Linux" \
+                --debian-installer false \
+                --image-name aozora-linux-amd64 \
+                --bootappend-live "boot=live components quiet splash hostname=aozora" \
+                --iso-application "Aozora Linux 1.0" \
+                --iso-preparer "Aozora Linux build system" \
                 --iso-publisher "Aozora Linux Project" \
                 --iso-volume "AOZORA_LINUX"
               lb build

@@ -1,0 +1,11 @@
+NAME="Aozora Linux"
+PRETTY_NAME="Aozora Linux 1.0 (Trixie)"
+ID=aozora
+ID_LIKE=debian
+VERSION="1.0 (Trixie)"
+VERSION_ID="1.0"
+VERSION_CODENAME=trixie
+DEBIAN_CODENAME=trixie
+HOME_URL="https://github.com/MustafaMe10/Aozora-Linux"
+SUPPORT_URL="https://github.com/MustafaMe10/Aozora-Linux/issues"
+BUG_REPORT_URL="https://github.com/MustafaMe10/Aozora-Linux/issues"
